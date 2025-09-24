@@ -1,6 +1,7 @@
 const express = require("express");
 const sequelize = require("./config/database");
 const User = require("./models/User");
+const Movie = require("./models/Movies");
 const app = express();
 const port = 3000;
 
@@ -9,7 +10,7 @@ app.get("/", (req, res) => {
 });
 
 sequelize
-  .authenticate()
+  .sync({ alter: true })
   .then(() => {
     app.listen(port, () =>
       console.log(
